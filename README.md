@@ -4,11 +4,7 @@ F2M-Reg: Unsupervised RGB-D Point Cloud Registration with Frame-to-Model Optimiz
 
 Zhinan yu, [Zheng Qin](https://scholar.google.com/citations?user=DnHBAN0AAAAJ), Yijie Tang, Yongjun Wang, [Renjiao Yi](https://renjiaoyi.github.io/), [Chenyang Zhu](https://www.zhuchenyang.net/), [Kai Xu](https://kevinkaixu.net/)
 
-[![arXiv](https://img.shields.io/badge/arXiv-2402.04717-b31b1b.svg?logo=arXiv)](https://arxiv.org/abs/2405.00507)
-
-[![Project page](https://img.shields.io/badge/Project-Page-brightgreen)](https://github.com/MrIsland/F2M_Reg)
-
-[![Dataset](https://img.shields.io/badge/HF-Dataset-yellow)](https://github.com/MrIsland/F2M_Reg)
+[![arXiv](https://img.shields.io/badge/arXiv-2402.04717-b31b1b.svg?logo=arXiv)](https://arxiv.org/abs/2405.00507) [![Project page](https://img.shields.io/badge/Project-Page-brightgreen)](https://github.com/MrIsland/F2M_Reg) [![Dataset](https://img.shields.io/badge/HF-Dataset-yellow)](https://github.com/MrIsland/F2M_Reg)
 
 ## Introduction
 
