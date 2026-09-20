@@ -1,0 +1,195 @@
+name: ScanNet
+type: real
+data:
+  downsample: 1
+  sc_factor: 1
+  translation: 0
+  num_workers: 4
+  output: outputs/scannet_train
+  subscene_frames: 200
+grid:
+  enc: HashGrid
+  tcnn_encoding: true
+  hash_size: 19
+  voxel_color: 0.08
+  voxel_sdf: 0.04
+  oneGrid: true
+pos:
+  enc: OneBlob
+  n_bins: 16
+decoder:
+  geo_feat_dim: 15
+  hidden_dim: 32
+  num_layers: 2
+  num_layers_color: 2
+  hidden_dim_color: 32
+  tcnn_network: false
+mapping:
+  sample: 2048
+  first_mesh: false
+  iters: 50
+  lr_embed: 0.01
+  lr_decoder: 0.01
+  lr_rot: 0.0005
+  lr_trans: 0.0005
+  keyframe_every: 5
+  map_every: 5
+  n_pixels: 0.05
+  first_iters: 200
+  optim_cur: false
+  min_pixels_cur: 20
+  map_accum_step: 1
+  pose_accum_step: 5
+  map_wait_step: 0
+  filter_depth: false
+tracking:
+  iters: 100
+  sample: 1024
+  pc_samples: 40960
+  lr_rot: 0.002
+  lr_trans: 0.002
+  ignore_edge_W: 20
+  ignore_edge_H: 20
+  iter_point: 0
+  wait_iters: 100
+  best: true
+cam:
+  H: 480
+  W: 640
+  fx: 577.590698
+  fy: 578.729797
+  cx: 318.905426
+  cy: 242.683609
+  png_depth_scale: 1000.0
+  crop_edge: 0
+  near: 0
+  far: 8
+  depth_trunc: 100.0
+training:
+  rgb_weight: 0.0
+  depth_weight: 0.1
+  sdf_weight: 1000
+  fs_weight: 10
+  eikonal_weight: 0
+  matching_weight: 0.0
+  smooth_weight: 0.001
+  smooth_pts: 64
+  smooth_vox: 0.1
+  smooth_margin: 0.05
+  n_samples_d: 96
+  range_d: 0.25
+  n_range_d: 21
+  n_importance: 0
+  perturb: 1
+  white_bkgd: false
+  trunc: 0.1
+  rot_rep: quat
+  rgb_missing: 0.0
+  init_nerf_iters: 20
+  global_iters: 200
+  eval_step: 2000
+  sim:
+    optimizer_lr: 1e-4
+    weight_decay: 1e-6
+    num_epochs: 1
+mesh:
+  resolution: 512
+  vis: 500
+  voxel_eval: 0.05
+  voxel_final: 0.02
+  visualisation: false
+  mesh_scene_flag: false
+  mesh_scenes:
+  - scene0250_01
+matching:
+  nms_radius: 2
+  keypoint_threshold: 0.0
+  max_keypoints: 512
+  max_matcher: 256
+  using_superglue: false
+  superglue: indoor
+  sinkhorn_iterations: 20
+  match_threshold: 0.2
+  use_kornia: false
+  device: cuda
+  matching_skip: 10000
+  matching_model_lr: 0.0001
+logging:
+  intervals: 10
+pnp:
+  use_pnp: true
+  ransac: true
+align:
+  algorithm: weighted_procrustes
+  base_weight: nn_ratio
+  point_ratio: 0.2
+  num_seeds: 10
+  render_size: 128
+  points_per_pixel: 16
+  radius: 2.0
+  weight_calculation: exponential
+  compositor: norm_weighted_sum
+pkl:
+  dataset_type: ScanNet
+  train:
+    path: data/splits/scannet_train.pkl
+    data_path: data/scannet
+  valid:
+    path: data/splits/scannet_valid.pkl
+    data_path: data/scannet
+hybrid_feature_network:
+  model: PCReg_KPURes18_MSF
+  feat_dim: 32
+  use_gt_vp: false
+  use_augmentation: true
+  KPFCN:
+    use_padding: true
+    use_batch_norm: true
+    batch_norm_momentum: 0.02
+    first_subsampling_dl: 0.025
+    conv_radius: 2.5
+    in_feats_dim: 1
+    first_feats_dim: 128
+    num_layers: 3
+    KP_extent: 2.0
+    num_kernel_points: 15
+    in_points_dim: 3
+    fixed_kernel_points: center
+    KP_influence: linear
+    aggregation_mode: sum
+    modulated: false
+    deform_radius: 5.0
+    rot_factor: 1.0
+    rot_augment: false
+  UNET:
+    num_downsample: 3
+hybrid_matching:
+  n_views: 2
+  view_spacing: 20
+  img_dim: 128
+  overfit: false
+  input_type: hybrid
+  filter: true
+  pooling: mean
+  complete: true
+  voxel_downsample: true
+  voxel_size: 0.025
+  processed: true
+  num_correspondences: 256
+  pointcloud_source: other
+  num_p2i: 1
+  num_i2p: 16
+  batch_size: 4
+  positive_radius: 0.05
+  overlap_radius: 0.025
+loss:
+  pos_radius: 0.0375
+  safe_radius: 0.1
+  pos_margin: 0.1
+  neg_margin: 1.4
+ckpt:
+  load_ckpt: false
+  ckpt_path: checkpoints
+  ckpt_name: f2m_reg_sim_pretrain.pkl
+ckpt_ViT:
+  load_ckpt: false

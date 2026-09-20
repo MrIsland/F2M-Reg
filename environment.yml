@@ -1,0 +1,9 @@
+name: F2m-reg
+channels:
+- nvidia/label/cuda-11.7.1
+- conda-forge
+- defaults
+dependencies:
+- python=3.8.19
+- pip=22.3.1
+- cuda-toolkit=11.7

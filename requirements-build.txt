@@ -1,0 +1,5 @@
+setuptools==65.6.3
+wheel==0.42.0
+Cython==0.29.36
+ninja==1.11.1.1
+cmake==3.29.2
