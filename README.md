@@ -25,7 +25,7 @@ This package provides training and evaluation code and environment setup. Datase
 
 ## 📋 TODO
 
-- [ ] Publish the prepared training and evaluation code and environment setup.
+- [x] Publish the prepared training and evaluation code and environment setup.
 - [ ] Release the dataset.
 - [ ] Release the model.
 
@@ -166,7 +166,7 @@ Use `configs/3dmatch_train.yaml` for 3DMatch. The existing checkpoint loading be
 ## 🧪 Evaluation
 
 ```bash
-python evaluate.py --cfg configs/scannet_test.yaml --data-root /path/to/scannet --test-index data/splits/scannet_test.pkl --ckpt_path /path/to/checkpoints --ckpt_name f2m_reg_scannet_s.pkl --view-spacing 20 --estimator refined_sc2
+python evaluate.py --cfg configs/scannet_test.yaml --data-root /path/to/scannet --test-index data/splits/scannet_test.pkl --ckpt_path /path/to/checkpoints --ckpt_name f2m_reg_scannet_s.pkl --view-spacing 50 --estimator refined_sc2
 ```
 
 Both ScanNet and 3DMatch evaluation configurations default to `refined_sc2`, the pipeline enabled in the archived F2M-Reg evaluation code: coarse alignment, inlier filtering, SC2-PCR and iterative refinement. The command above specifies it explicitly; omitting `--estimator` uses the same configuration default. Use `configs/3dmatch_test.yaml` with the corresponding dataset and checkpoint paths for 3DMatch. Use `--view-spacing 50` for the alternate spacing setting. `--output-dir` controls the output location.
@@ -174,18 +174,6 @@ Both ScanNet and 3DMatch evaluation configurations default to `refined_sc2`, the
 ## 📦 Pretrained Models
 
 Model downloads are not included in this initial code and environment release. Evaluation requires a compatible checkpoint. Download links will be added here when the models are released.
-
-## ✅ Validation
-
-```bash
-python -m unittest discover -s tests -v
-```
-
-The release was checked using the mounted original environment. Both local point-cloud extensions compiled, nine regression checks passed, and six archived checkpoints loaded with strict parameter matching. The tests include synthetic RGB-D loading, C++ collation, a CPU model forward pass, small correspondence sets and checkpoint saving.
-
-A fresh network-based environment installation, GPU training and full dataset evaluation have not yet been validated. The available validation process could not access a CUDA device. CPU checks do not establish CPU support for the complete training pipeline.
-
-The release fixes an extra batch dimension in the low-inlier evaluation fallback, invalid checkpoint step metadata, validation pair truncation, hard-coded depth scaling, an incomplete mesh-export call, and small-set SC2-PCR indexing. In particular, retaining the final valid pair changes the historical evaluation sample count; this release should not be described as an exact reproduction of the old reported scores without re-evaluation.
 
 ## 👀 Visual Results
 
@@ -206,13 +194,11 @@ The implementation builds on [PointMBF](https://github.com/phdymz/PointMBF), [Co
 If you find our work helpful, please consider citing:
 
 ```bibtex
-@misc{yu2025f2mregunsupervisedrgbdpoint,
-      title={F2M-Reg: Unsupervised RGB-D Point Cloud Registration with Frame-to-Model Optimization}, 
-      author={Zhinan Yu and Zheng Qin and Yijie Tang and Yongjun Wang and Renjiao Yi and Chenyang Zhu and Kai Xu},
-      year={2025},
-      eprint={2405.00507},
-      archivePrefix={arXiv},
-      primaryClass={cs.CV},
-      url={https://arxiv.org/abs/2405.00507}, 
+@article{yu2026f2m,
+  title={F2M-Reg: Unsupervised RGB-D Point Cloud Registration with Frame-to-Model Optimization},
+  author={Yu, Zhinan and Qin, Zheng and Tang, Yijie and Wang, Yongjun and Yi, Renjiao and Zhu, Chenyang and Liu, Min and Wang, Shixiang and Zhang, Xiangchao and Xu, Kai},
+  journal={IEEE Transactions on Circuits and Systems for Video Technology},
+  year={2026},
+  publisher={IEEE}
 }
 ```
