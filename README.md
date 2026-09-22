@@ -1,10 +1,8 @@
-# F2M-Reg
-
-F2M-Reg: Unsupervised RGB-D Point Cloud Registration with Frame-to-Model Optimization
+# F2M-Reg: Unsupervised RGB-D Point Cloud Registration with Frame-to-Model Optimization
 
 Zhinan Yu, [Zheng Qin](https://scholar.google.com/citations?user=DnHBAN0AAAAJ), Yijie Tang, Yongjun Wang, [Renjiao Yi](https://renjiaoyi.github.io/), [Chenyang Zhu](https://www.zhuchenyang.net/), [Kai Xu](https://kevinkaixu.net/)
 
-[![arXiv](https://img.shields.io/badge/arXiv-2405.00507-b31b1b.svg?logo=arXiv)](https://arxiv.org/abs/2405.00507) [![Project page](https://img.shields.io/badge/Project-Page-brightgreen)](https://github.com/MrIsland/F2M_Reg) [![Dataset](https://img.shields.io/badge/HF-Dataset-yellow)](https://github.com/MrIsland/F2M_Reg)
+[![arXiv](https://img.shields.io/badge/arXiv-2405.00507-b31b1b.svg?logo=arXiv)](https://arxiv.org/abs/2405.00507) [![Project page](https://img.shields.io/badge/Project-Page-brightgreen)](https://github.com/MrIsland/F2M-Reg) [![Dataset](https://img.shields.io/badge/HF-Dataset-yellow)](https://github.com/MrIsland/F2M-Reg)
 
 Accepted by **IEEE Transactions on Circuits and Systems for Video Technology (TCSVT)**.
 
@@ -36,8 +34,8 @@ The original `nerf-ur` environment used Python 3.8.19, PyTorch 2.0.1+cu117, torc
 Use Linux, an NVIDIA GPU and driver compatible with CUDA 11.7, and a C++ compiler compatible with CUDA 11.7 (for example GCC 11). Run installation on the GPU machine so that tiny-cuda-nn can select its target architecture.
 
 ```bash
-git clone https://github.com/MrIsland/F2M_Reg.git
-cd F2M_Reg
+git clone https://github.com/MrIsland/F2M-Reg.git
+cd F2M-Reg
 conda env create -f environment.yml
 conda activate F2m-reg
 export CUDA_HOME="$CONDA_PREFIX"
@@ -105,7 +103,7 @@ Sim-RGBD download information will be added when the dataset is released.
 ## 📁 Code Structure
 
 ```text
-F2M_Reg/
+F2M-Reg/
 ├── train.py                     Training entry point
 ├── evaluate.py                  Evaluation entry point
 ├── prepare_data.py              Dataset index preparation
