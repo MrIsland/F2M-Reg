@@ -1,10 +1,14 @@
 # F2M-Reg: Unsupervised RGB-D Point Cloud Registration with Frame-to-Model Optimization
 
-Zhinan Yu, [Zheng Qin](https://scholar.google.com/citations?user=DnHBAN0AAAAJ), Yijie Tang, Yongjun Wang, [Renjiao Yi](https://renjiaoyi.github.io/), [Chenyang Zhu](https://www.zhuchenyang.net/), [Kai Xu](https://kevinkaixu.net/)
+Zhinan Yu, [Zheng Qin](https://scholar.google.com/citations?user=DnHBAN0AAAAJ), Yijie Tang, Yongjun Wang, [Renjiao Yi](https://renjiaoyi.github.io/), [Chenyang Zhu](https://www.zhuchenyang.net/), Min Liu, Shixiang Wang, Xiangchao Zhang, [Kai Xu](https://kevinkaixu.net/)
 
-[![arXiv](https://img.shields.io/badge/arXiv-2405.00507-b31b1b.svg?logo=arXiv)](https://arxiv.org/abs/2405.00507) [![Project page](https://img.shields.io/badge/Project-Page-brightgreen)](https://github.com/MrIsland/F2M-Reg) [![Dataset](https://img.shields.io/badge/HF-Dataset-yellow)](https://github.com/MrIsland/F2M-Reg)
+[![IEEE TCSVT](https://img.shields.io/badge/IEEE_TCSVT-2026-00629B)](https://doi.org/10.1109/TCSVT.2026.3713246) [![arXiv](https://img.shields.io/badge/arXiv-2405.00507-b31b1b.svg?logo=arXiv)](https://arxiv.org/abs/2405.00507)
 
-Accepted by **IEEE Transactions on Circuits and Systems for Video Technology (TCSVT)**.
+## 📢 News
+
+- **2026** — F2M-Reg has been accepted by [IEEE Transactions on Circuits and Systems for Video Technology (TCSVT)](https://doi.org/10.1109/TCSVT.2026.3713246).
+- **2025-05-01** — We updated the [arXiv preprint](https://arxiv.org/abs/2405.00507v3).
+- **2024-05-01** — We posted the [first preprint](https://arxiv.org/abs/2405.00507v1).
 
 ## Introduction
 
@@ -14,12 +18,6 @@ This work studies the problem of unsupervised RGB-D point cloud registration, wh
 If you find this repository useful to your research or work, it is really appreciated to star this repository✨ and cite our paper 📚.
 
 Feel free to contact me ([zn_yu@nudt.edu.cn](mailto:zn_yu@nudt.edu.cn)) or open an issue if you have any questions or suggestions.
-
-## 📢 News
-
-- **2025-05-01**: The paper is available on arXiv.
-
-This package provides training and evaluation code and environment setup. Dataset and model downloads will follow separately.
 
 ## 📋 TODO
 
@@ -197,6 +195,7 @@ If you find our work helpful, please consider citing:
   author={Yu, Zhinan and Qin, Zheng and Tang, Yijie and Wang, Yongjun and Yi, Renjiao and Zhu, Chenyang and Liu, Min and Wang, Shixiang and Zhang, Xiangchao and Xu, Kai},
   journal={IEEE Transactions on Circuits and Systems for Video Technology},
   year={2026},
+  doi={10.1109/TCSVT.2026.3713246},
   publisher={IEEE}
 }
 ```
