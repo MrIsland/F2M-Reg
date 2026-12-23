@@ -23,7 +23,7 @@ Feel free to contact me ([zn_yu@nudt.edu.cn](mailto:zn_yu@nudt.edu.cn)) or open 
 
 - [x] Publish the prepared training and evaluation code and environment setup.
 - [ ] Release the dataset.
-- [ ] Release the model.
+- [x] Release the model.
 
 ## 🔧 Installation
 
@@ -154,22 +154,38 @@ python train.py --cfg configs/scannet_train.yaml --data-root /path/to/scannet
 Real-data training initialized from synthetic pretraining (S):
 
 ```bash
-python train.py --cfg configs/scannet_train.yaml --data-root /path/to/scannet --ckpt_path /path/to/checkpoints --ckpt_name f2m_reg_sim_pretrain.pkl
+python train.py --cfg configs/scannet_train.yaml --data-root /path/to/scannet --ckpt_path outputs/sim_rgbd_train --ckpt_name checkpoint_Sim_RGBD_sim_0000020.pkl
 ```
 
 Use `configs/3dmatch_train.yaml` for 3DMatch. The existing checkpoint loading behavior restores the saved optimizer as well as the model. The configurations provide 20 synthetic epochs, 1 ScanNet epoch and 2 3DMatch epochs; they are public entry configurations, not a claim of newly reproduced paper results. Override index files with `--train-index` and `--valid-index` as needed.
 
-## 🧪 Evaluation
-
-```bash
-python evaluate.py --cfg configs/scannet_test.yaml --data-root /path/to/scannet --test-index data/splits/scannet_test.pkl --ckpt_path /path/to/checkpoints --ckpt_name f2m_reg_scannet_s.pkl --view-spacing 50 --estimator refined_sc2
-```
-
-Both ScanNet and 3DMatch evaluation configurations default to `refined_sc2`, the pipeline enabled in the archived F2M-Reg evaluation code: coarse alignment, inlier filtering, SC2-PCR and iterative refinement. The command above specifies it explicitly; omitting `--estimator` uses the same configuration default. Use `configs/3dmatch_test.yaml` with the corresponding dataset and checkpoint paths for 3DMatch. Use `--view-spacing 50` for the alternate spacing setting. `--output-dir` controls the output location.
-
 ## 📦 Pretrained Models
 
-Model downloads are not included in this initial code and environment release. Evaluation requires a compatible checkpoint. Download links will be added here when the models are released.
+[Model release](https://github.com/MrIsland/F2M-Reg/releases/tag/models-v1) · [SHA-256 checksums](https://github.com/MrIsland/F2M-Reg/releases/download/models-v1/SHA256SUMS)
+
+| Training data | U · trained from scratch | S · synthetic pretraining first |
+| --- | --- | --- |
+| ScanNet | [ScanNet U](https://github.com/MrIsland/F2M-Reg/releases/download/models-v1/f2m_reg_scannet_u.pkl) | [ScanNet S](https://github.com/MrIsland/F2M-Reg/releases/download/models-v1/f2m_reg_scannet_s.pkl) |
+| 3DMatch | [3DMatch U](https://github.com/MrIsland/F2M-Reg/releases/download/models-v1/f2m_reg_3dmatch_u.pkl) | [3DMatch S](https://github.com/MrIsland/F2M-Reg/releases/download/models-v1/f2m_reg_3dmatch_s.pkl) |
+
+Save the desired checkpoint under `checkpoints/` with its original filename. The four files contain the model parameters and step for inference. To initialize real-data training, use the full checkpoint from your own synthetic pretraining run, including the optimizer state.
+
+## 🧪 Evaluation
+
+After preparing the ScanNet test index, run standard RANSAC with the ScanNet S checkpoint.
+
+```bash
+OUT=outputs/scannet_s_20
+mkdir -p "$OUT/metrics"
+python evaluate.py --cfg configs/scannet_test.yaml --data-root /path/to/scannet \
+  --test-index data/splits/scannet_test.pkl --ckpt_path checkpoints \
+  --ckpt_name f2m_reg_scannet_s.pkl --view-spacing 20 --estimator ransac \
+  --output-dir "$OUT"
+```
+
+To test a different model on ScanNet, change `--ckpt_name` and keep the ScanNet configuration. Use `--view-spacing 50` for the larger gap. Choose a fresh output directory for each run because the evaluator appends metrics. For evaluation on 3DMatch, use `configs/3dmatch_test.yaml` with the 3DMatch root and index. Both configurations default to `refined_sc2` if you omit `--estimator`.
+
+We selected these checkpoints from archived experiments and tested all four on ScanNet using standard RANSAC at both spacings. Some results differ from Tables I and II. The archived evaluation used 312 sequences and skipped the last pair per sequence. The paper describes 100 test sequences, and the public loader includes the last pair.
 
 ## 👀 Visual Results
 
