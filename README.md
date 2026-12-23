@@ -22,7 +22,7 @@ Feel free to contact me ([zn_yu@nudt.edu.cn](mailto:zn_yu@nudt.edu.cn)) or open 
 ## 📋 TODO
 
 - [x] Publish the prepared training and evaluation code and environment setup.
-- [ ] Release the dataset.
+- [x] Release the dataset.
 - [x] Release the model.
 
 ## 🔧 Installation
@@ -62,7 +62,9 @@ Both steps are already included in `scripts/install.sh`. PyTorch3D and tiny-cuda
 
 ## 📊 Dataset
 
-Download the original RGB-D sequences from the dataset authors:
+### Real RGB-D sequences
+
+Download the real RGB-D sequences from the dataset authors.
 
 | Dataset | Download and preparation |
 | --- | --- |
@@ -96,7 +98,27 @@ python prepare_data.py --dataset scannet --data-root /path/to/scannet --scene-li
 
 Use `--dataset 3dmatch` or `--dataset sim_rgbd` and corresponding paths for the other datasets. `--allow-unposed` permits missing/non-finite poses only for real-data training and inserts identity placeholders; validation, testing and supervised synthetic pretraining require valid poses. Historical experiment indices can also be supplied directly.
 
-Sim-RGBD download information will be added when the dataset is released.
+### Sim-RGBD
+
+[Scene downloads](https://github.com/MrIsland/F2M-Reg/releases/tag/sim-rgbd-v1) · [Metadata and unpacker](https://github.com/MrIsland/F2M-Reg/releases/download/sim-rgbd-v1/Sim-RGBD-metadata.zip) · [SHA-256 checksums](https://github.com/MrIsland/F2M-Reg/releases/download/sim-rgbd-v1/SHA256SUMS)
+
+Sim-RGBD provides rendered color images, 16-bit depth maps, intrinsics and camera poses for synthetic pretraining. The training split has 57 scene folders (21,093 pairs) and the held-out `test` split has 27 (10,179 pairs). The paper describes 60 training and 30 validation scenes. This release keeps the recovered scene IDs and excludes eight short folders with duplicate images or inconsistent poses. We could not verify the exact original split.
+
+Run the following commands from the repository root to download, verify, extract and index the training split. Both splits together require about 28 GB for the archives and a further 28 GB for extraction.
+
+```bash
+SIM="$PWD/data/downloads/Sim-RGBD"
+DATA="$PWD/data/sim_rgbd"
+python scripts/download_sim_rgbd.py --split train --output "$SIM"
+python "$SIM/unpack_sim_rgbd.py" --split train --output "$DATA"
+python prepare_data.py --dataset sim_rgbd --split train \
+  --data-root "$DATA/train" --scene-list "$DATA/train.txt" \
+  --output data/splits/sim_rgbd_train.pkl
+```
+
+For a quick check, add `--scenes 49` to the first two Python commands and use a separate extraction directory. For held-out data, replace `train` with `test` in all three commands. Rerun the downloader after a network interruption to resume partial downloads and reuse verified archives. Use a local download directory that supports hard links. The unpacker requires a fresh output split.
+
+We rendered the scenes with [BlenderProc](https://github.com/DLR-RM/BlenderProc) using [ShapeNet](https://huggingface.co/datasets/ShapeNet/ShapeNetCore) models. The release excludes source meshes and textures. Please observe the upstream terms and cite [ShapeNet](https://arxiv.org/abs/1512.03012) and [F2M-Reg](https://doi.org/10.1109/TCSVT.2026.3713246).
 
 ## 📁 Code Structure
 
@@ -128,6 +150,7 @@ F2M-Reg/
 │   ├── cpp_neighbors/           Radius-neighbor C++ extension
 │   └── cpp_utils/               Shared C++ sources
 ├── external/NumpyMarchingCubes/ Mesh extraction extension
+├── scripts/download_sim_rgbd.py  Sim-RGBD download and verification
 ├── scripts/install.sh
 ├── tests/test_release.py
 ├── third_party/                 Attribution and license notices
@@ -142,7 +165,7 @@ F2M-Reg/
 Synthetic pretraining:
 
 ```bash
-python train.py --cfg configs/sim_rgbd_train.yaml --data-root /path/to/sim_rgbd
+python train.py --cfg configs/sim_rgbd_train.yaml --data-root "$PWD/data/sim_rgbd/train"
 ```
 
 Real-data training without synthetic initialization (U):
